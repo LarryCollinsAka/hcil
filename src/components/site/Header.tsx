@@ -76,9 +76,8 @@ export function Header({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
               }
             }}
           >
-            <summary className="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-green-900 transition hover:bg-gold-200/60 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center rounded-full px-3 py-2 text-sm font-medium text-green-900 transition hover:bg-gold-200/60 [&::-webkit-details-marker]:hidden">
               {copy.nav.about}
-              <span className="text-xs transition group-open:rotate-180">⌄</span>
             </summary>
             <div className="absolute right-0 top-11 w-72 rounded-3xl border border-green-950/10 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(0,22,17,0.2)]">
               {aboutPaths.map(({ key, path }) => (
@@ -139,7 +138,8 @@ export function Header({ locale, copy }: { locale: Locale; copy: SiteCopy }) {
               </Link>
               <details ref={mobileAboutMenuRef} className="group/about rounded-2xl">
                 <summary className="flex list-none items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-semibold text-green-950 hover:bg-gold-200/60 [&::-webkit-details-marker]:hidden">
-                  {copy.nav.about}<span>⌄</span>
+                  {copy.nav.about}
+                  <span aria-hidden="true" className="text-xs">⌄</span>
                 </summary>
                 <div className="pb-2 pl-3">
                   {aboutPaths.map(({ key, path }) => (

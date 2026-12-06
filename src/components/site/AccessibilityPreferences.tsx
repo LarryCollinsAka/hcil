@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 
@@ -74,6 +74,8 @@ const storageKey = "hcil-accessibility-preferences-v1";
 export function AccessibilityPreferences({ locale }: { locale: Locale }) {
   const t = copy[locale === "fr" ? "fr" : "en"];
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const [preferences, setPreferences] = useState<Preferences>(defaults);
   const [hydrated, setHydrated] = useState(false);
 
@@ -125,9 +127,16 @@ export function AccessibilityPreferences({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (!open) return;
+
+    closeRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open]);
@@ -163,8 +172,12 @@ export function AccessibilityPreferences({ locale }: { locale: Locale }) {
               </p>
             </div>
             <button
+              ref={closeRef}
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                triggerRef.current?.focus();
+              }}
               aria-label={t.close}
               className="grid size-10 shrink-0 place-items-center rounded-full border border-green-950/15 hover:bg-green-50 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
@@ -278,8 +291,10 @@ export function AccessibilityPreferences({ locale }: { locale: Locale }) {
       ) : null}
 
       <button
+        ref={triggerRef}
         type="button"
         aria-label={t.open}
+        aria-controls={open ? "hcil-accessibility-panel" : undefined}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="flex min-h-12 items-center gap-2 rounded-full border border-green-950/15 bg-white px-4 py-3 text-sm font-semibold text-green-950 shadow-lg transition hover:bg-green-50 focus-visible:outline-2 focus-visible:outline-offset-2"
