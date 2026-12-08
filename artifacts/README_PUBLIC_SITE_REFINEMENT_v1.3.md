@@ -1,5 +1,7 @@
 # HCIL public-site refinement — implementation handoff
 
+> Historical handoff: superseded by [v1.4](./README_PUBLIC_SITE_REFINEMENT_v1.4.md). Use v1.4 for the current image/video slider and copy updates.
+
 ## Included in this patch
 
 - Adds bottom spacing to the compact rounded homepage hero: `pb-6` (24px) on mobile and `sm:pb-8` (32px) from the small breakpoint upward. Existing top spacing, hero dimensions, rounded corners, palette and following section are unchanged.
